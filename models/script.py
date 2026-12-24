@@ -26,6 +26,7 @@ UNIT = re.compile(rf"\\[\[<\\]|</?(?:{SPANS})>|\[(?:{SOUNDS})\]|.", re.DOTALL)
 
 LINK = re.compile(r"(?<!\\)!?\[([^\[\]\n]*)\]\([^()\s]*(?:\([^()\s]*\)[^()\s]*)*(?:\s+\"[^\"\n]*\")?\)")
 LINE_BREAK = re.compile(r"(?<!\\)</?(?:br|div|h[1-6]|hr|li|ol|p|pre|ul)(?:\s[^<>]*)?/?>")
+# Escaping these like other brackets would be simpler, but in a listening test they were read out as nonsense.
 INLINE_HTML = re.compile(r"(?<!\\)</?(?:a|b|code|del|em|i|small|span|strong|sub|sup|u)(?:\s[^<>]*)?/?>")
 
 SENTENCE_END = "。！？!?\n"
@@ -64,11 +65,9 @@ def requests_for(answer: str) -> list[str]:
 
 
 def _without_thinking(answer: str) -> str:
-    """Dify leaves a model's `<think>` block in the answer. With Auto Play its end can be in a later piece."""
-    thinking, end, rest = answer.partition("</think>")
-    if thinking.lstrip().startswith("<think>") or (end and "<think>" not in thinking):
-        return rest
-    return answer
+    """Dify leaves a model's `<think>` blocks in the answer. With Auto Play a piece can hold only one end of a block."""
+    text = re.sub(r"<think>.*?(?:</think>|\Z)", "", answer, flags=re.DOTALL)
+    return text.rpartition("</think>")[2]
 
 
 def _units(text: str) -> list[str]:

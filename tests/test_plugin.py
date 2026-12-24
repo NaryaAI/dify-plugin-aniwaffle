@@ -21,6 +21,19 @@ KEY = {"api_key": "awp_test"}
 MP3 = b"\xff\xfb" + b"0" * 40
 
 
+def requests_in_time(answer):
+    """requests_for in a process of its own: a loop that does not end cannot be stopped from inside."""
+    code = "import json, sys; from models.script import requests_for; print(json.dumps(requests_for(json.load(sys.stdin))))"
+    run = subprocess.run(
+        [sys.executable, "-c", code], input=json.dumps(answer), stdout=-1, text=True, timeout=20, cwd=ROOT, check=True
+    )
+    return json.loads(run.stdout)
+
+
+def test_text_without_a_break_point_moves_on():
+    assert requests_in_time("あ" * 501) == ["あ" * 500, "あ"]
+
+
 def test_sentences_stay_whole_and_requests_grow():
     text = "今日はとてもいい天気ですね。散歩に行きましょう。" * 60
     parts = requests_for(text)
@@ -80,7 +93,11 @@ def test_brackets(answer, sent):
         ("<think>\nThe user greets me.\n</think>\n\nHello!", ["Hello!"]),
         ("<think>The user greets me. I should", []),
         ("greet back.\n</think>Hello!", ["Hello!"]),
-        ("Hello! <think> is a tag.", [r"Hello! \<think> is a tag."]),
+        ("Hello! <think>The user", ["Hello!"]),
+        ("Intro <think>private</think> Hello", ["Intro  Hello"]),
+        ("<think>a</think><think>b</think>Hello", ["Hello"]),
+        ("<think>a</think>One, <think>b</think>two", ["One, two"]),
+        ("a</think>One, <think>b</think>two<think>c", ["One, two"]),
     ],
 )
 def test_thinking_is_not_spoken(answer, sent):
@@ -94,7 +111,6 @@ def test_thinking_is_not_spoken(answer, sent):
         "<" + "a" * 250 + ">Hi",
         "<happy>" * 300 + "あ" * 3000,
         "<happy><whispering><right:near>" * 3 + "a[b<c" * 1500,
-        "あ" * 501,
         "\\" * MAX_TEXT,
         "[" * MAX_TEXT,
         "[a](" * (MAX_TEXT // 4),
@@ -107,12 +123,7 @@ def test_thinking_is_not_spoken(answer, sent):
     ids=lambda answer: answer[:12],
 )
 def test_every_text_ends_and_fits(answer):
-    # In a process of its own: a loop that does not end cannot be stopped from inside.
-    code = "import json, sys; from models.script import requests_for; print(json.dumps(requests_for(json.load(sys.stdin))))"
-    run = subprocess.run(
-        [sys.executable, "-c", code], input=json.dumps(answer), stdout=-1, text=True, timeout=20, cwd=ROOT, check=True
-    )
-    parts = json.loads(run.stdout)
+    parts = requests_in_time(answer)
     assert parts
     assert all(0 < len(part) <= LIMIT for part in parts)
     for letter in "あbc":  # nothing is lost

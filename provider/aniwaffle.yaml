@@ -2,9 +2,9 @@ provider: aniwaffle
 label:
   en_US: Aniwaffle
 description:
-  en_US: Anime-style character voices, in Japanese, English and more.
-  zh_Hans: 动漫风格的角色声音，支持日语、英语等语言。
-  ja_JP: アニメ風のキャラクターボイス。日本語や英語などに対応しています。
+  en_US: Anime-style character voices, in English and Japanese.
+  zh_Hans: 动漫风格的角色声音，支持英语和日语。
+  ja_JP: アニメ風のキャラクターボイス。英語と日本語に対応しています。
 icon_small:
   en_US: icon.svg
 icon_large:
