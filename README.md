@@ -27,9 +27,11 @@ To play every answer by itself, turn on **Auto Play** in **Voice Settings**. Thi
 
 ## Make an audio file in a workflow
 
-1. Add the tool **Audio** > **Text To Speech**, which comes with Dify.
-2. Choose a Waffle model under **Model**, and a voice under the field named after that model.
-3. Use the node's `files` output. It holds one MP3 file.
+1. In the **User Input** node, add a text field for the words to speak. The text can also come from another node, such as an LLM.
+2. After it, add the tool **Audio** > **Text To Speech**, which comes with Dify.
+3. In the tool's **Text** field, type `/` and choose that text.
+4. Choose a Waffle model under **Model**, and a voice under the field named after that model.
+5. After the tool, add an **Output** node. Give the output a name, and choose the tool's `files` as its value. It holds one MP3 file.
 
 ![The Text To Speech node with a Waffle model](_assets/workflow.png)
 
@@ -43,9 +45,9 @@ This node accepts the built-in voices only. Voices you made in Aniwaffle Studio 
 | Waffle Mono (`waffle:0.1-preview`) | Expressive character acting. |
 | Waffle Stereo (`waffle:0.1-stereo-preview`) | Two channels, with tags that place the voice left or right. |
 
-Every voice works with every model. In an app, the voice menu also shows the voices you made in Aniwaffle Studio.
+Every voice in the menu works with every Waffle model. In an app, the menu also shows the voices you made in Aniwaffle Studio.
 
-Audio from a voice marked **(non-commercial)** is not for commercial use, and the Free plan is for personal use. See [usage and billing](https://aniwaffle.com/docs/api-reference#billing).
+Audio from a voice marked **(non-commercial)** is not for commercial use. A missing mark on a voice of your own is not a permission. The Free plan is for personal use. See [usage and billing](https://aniwaffle.com/docs/api-reference#billing).
 
 ## Direct the voice
 
@@ -57,11 +59,15 @@ Tags in the text set the emotion and the delivery, and add sounds:
 
 You can ask your app's model to write them. Dify's chat hides the tags in `<...>` but shows sounds such as `[laughing]`. See the [tag guide](https://aniwaffle.com/docs/emotion-tags).
 
-Other brackets are read as normal text. Links are read by their name only, and HTML tags are left out.
+Other brackets are read as normal text. Links are read by their name only, and common HTML tags are left out.
+
+If your model writes its thinking in `<think>` tags, that part is not read aloud. **Auto Play** is an exception: Dify sends the answer in pieces there, and the middle of a long thinking block looks like any other text. Turn thinking off in the model's settings, or in a Chatflow turn on **Enable reasoning tag separation** in the LLM node.
 
 ## Long texts
 
-The plugin sends long text in several requests of up to 500 characters and cuts it at the end of a sentence, so long answers also work on the Free plan. Playback starts when the first part is ready.
+The plugin sends long text in several requests of up to 500 characters each, so long answers also work on the Free plan. It cuts at the end of a sentence where it can, or else at a comma or a space. In an app, playback starts when the first part is ready. A workflow waits for the whole file.
+
+The limit is 10,000 characters at a time.
 
 ## Connection
 
@@ -83,10 +89,13 @@ Privacy policy: https://aniwaffle.com/privacy
 | What you see | What to do |
 | --- | --- |
 | "Invalid API key or token" | Create a new key and save it in **Model Provider**. |
-| `insufficient_credit` | The Aniwaffle workspace is out of credits. |
-| `invalid_voice` | Choose another voice. The voice was deleted or belongs to another Aniwaffle workspace. |
-| "Aniwaffle is busy, ..." | Your plan's limit of requests at the same time is reached. Try again, or see your plan. |
+| "This is not an Aniwaffle API key" | The key has a space, a line break or another character that no key has. Copy it again. |
+| `insufficient_credit` | The Aniwaffle workspace does not have enough credits. |
+| `invalid_voice` | Choose another voice. This one was deleted, belongs to another Aniwaffle workspace or has no usable recording. |
+| `rate_limited` | The speech service is busy, or your workspace already runs as many requests at once as it may. The plugin has tried for up to 30 seconds. Try again later. |
+| "Aniwaffle sent WAV instead of MP3" | Some older workspaces get WAV. Write to hello@narya.ai to have yours switched to MP3. |
 | "Could not reach aniwaffle.com" | Check the network of the machine that runs Dify. |
+| Only the built-in voices are in the menu | Dify could not load your workspace's list. Check the key, then open the menu again. |
 | No **Text to Speech** in the app's features | Choose a **Text-to-Speech Model** under **Default Models**. |
 
 Questions: hello@narya.ai
