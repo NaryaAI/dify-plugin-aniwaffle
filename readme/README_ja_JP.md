@@ -35,7 +35,7 @@ Difyのワークスペースのオーナーまたは管理者のアカウント�
 
 | モデル | 向いている用途 |
 | --- | --- |
-| Waffle Mono Flash (`waffle:0.1-flash-preview`) | ふだんの会話。消費クレジットはMonoの半分で、感情表現は控えめです。 |
+| Waffle Mono Flash (`waffle:0.1-flash-preview`) | ふだんの会話。感情表現はMonoより控えめです。 |
 | Waffle Mono (`waffle:0.1-preview`) | 感情豊かなキャラクターの演技。 |
 | Waffle Stereo (`waffle:0.1-stereo-preview`) | 2チャンネル。声を左右に配置するタグが使えます。 |
 

@@ -9,7 +9,7 @@ The plugin collects no data for itself and has no analytics. It talks to one ser
 
 The text is whatever your app reads aloud. It can contain personal data if the app's answers do.
 
-Every request also carries the plugin's name and version (`dify/0.0.1`), so Aniwaffle can tell which integration is calling. It is the same for everyone who uses this version.
+Every request also carries the plugin's name and version, such as `dify/0.0.1`, so Aniwaffle can tell which integration is calling. It is the same for everyone who uses this version.
 
 The plugin does not send Dify user IDs, conversation IDs or names. It stores nothing and does not log the text or the key. Dify stores the API key.
 

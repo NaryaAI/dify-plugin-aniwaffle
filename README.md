@@ -39,7 +39,7 @@ This node accepts the built-in voices only. Voices you made in Aniwaffle Studio 
 
 | Model | Best for |
 | --- | --- |
-| Waffle Mono Flash (`waffle:0.1-flash-preview`) | Everyday conversation. Uses half the credits of Mono, with subtler emotion. |
+| Waffle Mono Flash (`waffle:0.1-flash-preview`) | Everyday conversation, with subtler emotion than Mono. |
 | Waffle Mono (`waffle:0.1-preview`) | Expressive character acting. |
 | Waffle Stereo (`waffle:0.1-stereo-preview`) | Two channels, with tags that place the voice left or right. |
 
