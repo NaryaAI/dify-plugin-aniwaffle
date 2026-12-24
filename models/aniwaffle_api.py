@@ -3,8 +3,10 @@
 import json
 import time
 from collections.abc import Iterator, Mapping
+from pathlib import Path
 
 import httpx
+import yaml
 from dify_plugin.errors.model import (
     InvokeAuthorizationError,
     InvokeBadRequestError,
@@ -15,6 +17,9 @@ from dify_plugin.errors.model import (
 )
 
 BASE_URL = "https://aniwaffle.com/v1"
+_MANIFEST = yaml.safe_load((Path(__file__).parents[1] / "manifest.yaml").read_text(encoding="utf-8"))
+# Tells Aniwaffle which integration is calling: the plugin and its version, nothing about the user.
+CLIENT = f"dify/{_MANIFEST['version']}"
 KEYS_URL = "https://aniwaffle.com/app/keys"
 # The answer starts once the audio exists, which takes about a fifth of its length.
 SPEECH_TIMEOUT = httpx.Timeout(120, connect=10)
@@ -66,7 +71,11 @@ def speak(api_key: str, model: str, voice: str, text: str) -> Iterator[bytes]:
 
 
 def _headers(api_key: str) -> dict[str, str]:
-    return {"Authorization": f"Bearer {api_key}", "User-Agent": "dify-plugin-aniwaffle"}
+    return {
+        "Authorization": f"Bearer {api_key}",
+        "User-Agent": "dify-plugin-aniwaffle",
+        "X-Aniwaffle-Client": CLIENT,
+    }
 
 
 def _unreachable(error: Exception) -> InvokeConnectionError:

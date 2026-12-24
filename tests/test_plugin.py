@@ -124,6 +124,13 @@ def test_speaks(api, tts):
     }  # fmt: skip
 
 
+def test_every_call_names_the_plugin(api, tts):
+    api.replies += [httpx.Response(200, content=MP3), httpx.Response(200, json={"voices": []})]
+    say(tts, "Hi.")
+    aniwaffle_api.list_voices("key")
+    assert [r.headers["X-Aniwaffle-Client"] for r in api.requests] == ["dify/0.0.1"] * 2
+
+
 def test_only_a_closing_tag_is_silent(api, tts):
     assert say(tts, "</happy>") == b""
     assert api.requests == []
