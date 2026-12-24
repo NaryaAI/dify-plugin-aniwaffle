@@ -1,0 +1,75 @@
+model: "waffle:0.1-flash-preview"
+label:
+  en_US: Waffle Mono Flash
+model_type: tts
+model_properties:
+  audio_type: mp3
+  default_voice: builtin_voice_068
+  # Dify's workflow tool reads this list. Everywhere else the plugin fetches the workspace's own list.
+  voices:
+    - mode: builtin_voice_068
+      name: Kohana
+      language: [ja-JP, en-US]
+    - mode: builtin_voice_067
+      name: Miharu
+      language: [ja-JP, en-US]
+    - mode: builtin_voice_069
+      name: Shiho
+      language: [ja-JP, en-US]
+    - mode: builtin_voice_070
+      name: Chinatsu (non-commercial)
+      language: [ja-JP, en-US]
+    - mode: builtin_voice_056
+      name: Daigo (non-commercial)
+      language: [ja-JP, en-US]
+    - mode: builtin_voice_039
+      name: Ellis (non-commercial)
+      language: [ja-JP, en-US]
+    - mode: builtin_voice_054
+      name: Gaku (non-commercial)
+      language: [ja-JP, en-US]
+    - mode: builtin_voice_063
+      name: Indie (non-commercial)
+      language: [ja-JP, en-US]
+    - mode: builtin_voice_046
+      name: Itsuki (non-commercial)
+      language: [ja-JP, en-US]
+    - mode: builtin_voice_057
+      name: Julian (non-commercial)
+      language: [ja-JP, en-US]
+    - mode: builtin_voice_061
+      name: Kenta (non-commercial)
+      language: [ja-JP, en-US]
+    - mode: builtin_voice_052
+      name: Kosei (non-commercial)
+      language: [ja-JP, en-US]
+    - mode: builtin_voice_051
+      name: Maki (non-commercial)
+      language: [ja-JP, en-US]
+    - mode: builtin_voice_062
+      name: Nagi (non-commercial)
+      language: [ja-JP, en-US]
+    - mode: builtin_voice_040
+      name: Naoto (non-commercial)
+      language: [ja-JP, en-US]
+    - mode: builtin_voice_053
+      name: Poppy (non-commercial)
+      language: [ja-JP, en-US]
+    - mode: builtin_voice_058
+      name: Reiji (non-commercial)
+      language: [ja-JP, en-US]
+    - mode: builtin_voice_066
+      name: Reika (non-commercial)
+      language: [ja-JP, en-US]
+    - mode: builtin_voice_048
+      name: Ritsuka (non-commercial)
+      language: [ja-JP, en-US]
+    - mode: builtin_voice_059
+      name: Sosuke (non-commercial)
+      language: [ja-JP, en-US]
+    - mode: builtin_voice_065
+      name: Yukino (non-commercial)
+      language: [ja-JP, en-US]
+    - mode: builtin_voice_041
+      name: Yuma (non-commercial)
+      language: [ja-JP, en-US]

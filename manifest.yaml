@@ -1,0 +1,37 @@
+version: 0.0.1
+type: plugin
+author: aniwaffle
+name: aniwaffle
+label:
+  en_US: Aniwaffle
+description:
+  en_US: Anime-style character voices for your apps. Text to speech in Japanese, English and more, with the built-in voices and the ones you made in Aniwaffle Studio.
+  zh_Hans: 为你的应用配上动漫风格的角色声音。支持日语、英语等语言的文本转语音，可使用内置声音和你在 Aniwaffle Studio 中创建的声音。
+  ja_JP: アプリにアニメ風のキャラクターボイスを。日本語や英語などのテキスト読み上げに対応し、内蔵ボイスと、Aniwaffle Studioで作ったボイスを使えます。
+icon: icon.svg
+tags:
+  - entertainment
+resource:
+  memory: 268435456
+  permission: {}
+plugins:
+  models:
+    - provider/aniwaffle.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.16.1
+created_at: 2026-12-24T00:00:00Z
+privacy: PRIVACY.md
+repo: https://github.com/NaryaAI/dify-plugin-aniwaffle
+contact: hello@narya.ai
+network:
+  domains:
+    - aniwaffle.com
+verified: false

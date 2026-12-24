@@ -1,0 +1,44 @@
+provider: aniwaffle
+label:
+  en_US: Aniwaffle
+description:
+  en_US: Anime-style character voices, in Japanese, English and more.
+  zh_Hans: 动漫风格的角色声音，支持日语、英语等语言。
+  ja_JP: アニメ風のキャラクターボイス。日本語や英語などに対応しています。
+icon_small:
+  en_US: icon.svg
+icon_large:
+  en_US: icon.svg
+background: "#EEF0FF"
+help:
+  title:
+    en_US: Get your API key from Aniwaffle
+    zh_Hans: 从 Aniwaffle 获取 API Key
+    ja_JP: AniwaffleでAPIキーを取得
+  url:
+    en_US: https://aniwaffle.com/app/keys
+supported_model_types:
+  - tts
+configurate_methods:
+  - predefined-model
+provider_credential_schema:
+  credential_form_schemas:
+    - variable: api_key
+      label:
+        en_US: API Key
+      type: secret-input
+      required: true
+      placeholder:
+        en_US: Enter your Aniwaffle API key (awp_...)
+        zh_Hans: 输入你的 Aniwaffle API Key (awp_...)
+        ja_JP: AniwaffleのAPIキーを入力 (awp_...)
+models:
+  tts:
+    position: models/tts/_position.yaml
+    predefined:
+      - "models/tts/*.yaml"
+extra:
+  python:
+    provider_source: provider/aniwaffle.py
+    model_sources:
+      - models/tts/tts.py
