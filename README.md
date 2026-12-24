@@ -94,7 +94,7 @@ Privacy policy: https://aniwaffle.com/privacy
 | `insufficient_credit` | The Aniwaffle workspace does not have enough credits, or the text is over its [limit](https://aniwaffle.com/docs/api-reference#limits). |
 | `invalid_voice` | Choose another voice. This one was deleted, belongs to another Aniwaffle workspace, has no usable recording or does not work with this model. |
 | `rate_limited` | The speech service is busy, or your workspace already runs as many requests at once as it may. The plugin has tried for up to 30 seconds. Try again later. |
-| "Aniwaffle sent WAV instead of MP3" | Try again once. If it stays, your workspace is an older one that gets WAV. Write to hello@narya.ai to have yours switched to MP3. |
+| "Aniwaffle sent WAV instead of MP3" | Try again once. If you still get WAV, write to hello@narya.ai to check whether MP3 is enabled for your workspace. |
 | "Could not reach aniwaffle.com" | Check the network of the machine that runs Dify. |
 | Only the built-in voices are in the menu | This is normal if your workspace has no voices of its own. If some are missing, check the key and the network, then open the menu again. |
 | No **Text to Speech** in the app's features | Choose a **Text-to-Speech Model** under **Default Models**. |
