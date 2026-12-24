@@ -47,7 +47,7 @@ This node accepts the built-in voices only. Voices you made in Aniwaffle Studio 
 
 The built-in voices work with every Waffle model. In an app, the menu also shows the voices you made in Aniwaffle Studio. A custom voice from another speech service may not work with every model.
 
-Audio from a voice marked **(non-commercial)** is not for commercial use. A missing mark on a voice of your own is not a permission. The Free plan is for personal use. See [usage and billing](https://aniwaffle.com/docs/api-reference#billing).
+Audio from a voice marked **(non-commercial)** is not for commercial use. A missing mark on a voice of your own is not a permission. The Free plan is normally for personal use. See [usage and billing](https://aniwaffle.com/docs/api-reference#billing).
 
 ## Direct the voice
 
@@ -66,7 +66,7 @@ Reasoning in `<think>` tags is left out. But with **Auto Play** a long reasoning
 
 ## Long texts
 
-The plugin sends long text in several requests of up to 500 characters each, so long answers normally work on the Free plan too (see its [limits](https://aniwaffle.com/docs/api-reference#limits)). It cuts at the end of a sentence where it can, or else at a comma or a space. A sentence without a pause is cut at 500 characters. In an app, playback starts when the first part is ready. A workflow waits for the whole file.
+The plugin sends long text in several requests, so long answers normally work on the Free plan too (see its [limits](https://aniwaffle.com/docs/api-reference#limits)). It cuts at the end of a sentence where it can, or else at a comma or a space. Each request fits within 500 characters, including tags and escapes, so a sentence without a pause can also be cut in the middle. In an app, playback starts when the first part is ready. A workflow waits for the whole file.
 
 One call takes up to 10,000 characters, not counting reasoning that is left out.
 
@@ -94,7 +94,7 @@ Privacy policy: https://aniwaffle.com/privacy
 | `insufficient_credit` | The Aniwaffle workspace does not have enough credits, or the text is over its [limit](https://aniwaffle.com/docs/api-reference#limits). |
 | `invalid_voice` | Choose another voice. This one was deleted, belongs to another Aniwaffle workspace, has no usable recording or does not work with this model. |
 | `rate_limited` | The speech service is busy, or your workspace already runs as many requests at once as it may. The plugin has tried for up to 30 seconds. Try again later. |
-| "Aniwaffle sent WAV instead of MP3" | Some older workspaces get WAV. Write to hello@narya.ai to have yours switched to MP3. |
+| "Aniwaffle sent WAV instead of MP3" | Try again once. If it stays, your workspace is an older one that gets WAV. Write to hello@narya.ai to have yours switched to MP3. |
 | "Could not reach aniwaffle.com" | Check the network of the machine that runs Dify. |
 | Only the built-in voices are in the menu | This is normal if your workspace has no voices of its own. If some are missing, check the key and the network, then open the menu again. |
 | No **Text to Speech** in the app's features | Choose a **Text-to-Speech Model** under **Default Models**. |

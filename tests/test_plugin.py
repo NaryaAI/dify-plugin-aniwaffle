@@ -14,7 +14,7 @@ ROOT = Path(__file__).parents[1]
 sys.path.insert(0, str(ROOT))
 
 from models import aniwaffle_api
-from models.script import LIMIT, MAX_TEXT, requests_for
+from models.script import LIMIT, MAX_TEXT, SIZES, _cut, requests_for
 from models.tts.tts import AniwaffleText2SpeechModel
 
 KEY = {"api_key": "awp_test"}
@@ -31,6 +31,7 @@ def requests_in_time(answer):
 
 
 def test_text_without_a_break_point_moves_on():
+    assert _cut(["あ"] * 501, 0, SIZES[0], 0) == 500
     assert requests_in_time("あ" * 501) == ["あ" * 500, "あ"]
 
 
@@ -59,6 +60,10 @@ def test_text_without_punctuation_still_fits():
     assert all(len(p) <= 500 and p.startswith("<happy><whispering>") for p in parts)
     assert all(p.endswith("</whispering></happy>") for p in parts)
     assert sum(p.count("あ") for p in parts) == 1000
+
+
+def test_the_ninth_open_tag_is_text():
+    assert requests_for("<happy>" * 9 + "あ") == ["<happy>" * 8 + r"\<happy>あ" + "</happy>" * 8]
 
 
 def test_tags_opened_or_closed_in_another_piece():
@@ -95,6 +100,7 @@ def test_brackets(answer, sent):
         ("greet back.\n</think>Hello!", ["Hello!"]),
         ("Hello! <think>The user", ["Hello!"]),
         ("Intro <think>private</think> Hello", ["Intro  Hello"]),
+        ("Intro <think>a\nb</think> Hello", ["Intro  Hello"]),
         ("<think>a</think><think>b</think>Hello", ["Hello"]),
         ("<think>a</think>One, <think>b</think>two", ["One, two"]),
         ("a</think>One, <think>b</think>two<think>c", ["One, two"]),
