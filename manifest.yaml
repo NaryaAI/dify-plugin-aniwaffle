@@ -28,7 +28,7 @@ meta:
     entrypoint: main
   minimum_dify_version: 1.16.1
 created_at: 2026-12-24T00:00:00Z
-privacy: PRIVACY.md
+privacy: https://aniwaffle.com/privacy
 repo: https://github.com/NaryaAI/dify-plugin-aniwaffle
 contact: hello@narya.ai
 network:

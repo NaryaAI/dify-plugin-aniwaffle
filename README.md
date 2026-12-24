@@ -65,7 +65,18 @@ The plugin sends long text in several requests of up to 500 characters and cuts 
 
 ## Connection
 
-The machine that runs Dify's plugins must reach `https://aniwaffle.com` (port 443). The plugin contacts no other server. See [PRIVACY.md](PRIVACY.md) for what it sends.
+The machine that runs Dify's plugins must reach `https://aniwaffle.com` (port 443). The plugin contacts no other server.
+
+## What it sends
+
+| When | What is sent to `https://aniwaffle.com` |
+| --- | --- |
+| You save the API key, or Dify shows the list of voices | The API key |
+| An app or a workflow turns text into speech | The API key, the text to speak, the voice ID and the model ID |
+
+Every request also carries the plugin's name and version, such as `dify/0.0.1`.
+
+Privacy policy: https://aniwaffle.com/privacy
 
 ## If there is no sound
 
