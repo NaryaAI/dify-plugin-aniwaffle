@@ -60,6 +60,12 @@ Tags in the text set the emotion and the delivery, and add sounds:
 
 You can ask your app's model to write them. Dify's chat hides the tags in `<...>` but shows sounds such as `[laughing]`. See the [tag guide](https://aniwaffle.com/docs/emotion-tags).
 
+Native stereo is supported too: position tags place the voice close to the left or right ear, for ASMR and headphone listening. Choose [Waffle Stereo](https://aniwaffle.com/docs/stereo).
+
+```text
+<left:near><whispering>Can you hear me?</whispering></left:near>
+```
+
 Other brackets are read as normal text. Links written as `[name](address)` are read by their name only, and common HTML tags are left out.
 
 Reasoning in `<think>` tags is left out. But with **Auto Play** a long reasoning block can arrive in several pieces, and a middle piece can be sent to Aniwaffle and read aloud, so switch reasoning off for private content: in the model's settings, or in a Chatflow with **Enable reasoning tag separation** in the LLM node.
