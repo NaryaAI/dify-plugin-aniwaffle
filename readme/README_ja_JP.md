@@ -1,6 +1,6 @@
 # Aniwaffle
 
-[Aniwaffle](https://aniwaffle.com)のアニメ風キャラクターボイスによるテキスト読み上げです。英語と日本語に対応しています。アプリの返答を読み上げたり、ワークフローでテキストからMP3ファイルを作ったりできます。
+[Aniwaffle](https://aniwaffle.com?utm_source=github&utm_medium=referral&utm_campaign=integration-dify-ja)のアニメ風キャラクターボイスによるテキスト読み上げです。英語と日本語に対応しています。アプリの返答を読み上げたり、ワークフローでテキストからMP3ファイルを作ったりできます。
 
 ソースコードと不具合の報告：https://github.com/NaryaAI/dify-plugin-aniwaffle
 
@@ -9,7 +9,7 @@
 Difyのワークスペースのオーナーまたは管理者のアカウントと、Aniwaffleのアカウントが必要です。
 
 1. プラグインをインストールします。
-2. Aniwaffleで[APIキーを作成](https://aniwaffle.com/app/keys)します。
+2. Aniwaffleで[APIキーを作成](https://aniwaffle.com/app/keys?utm_source=github&utm_medium=referral&utm_campaign=integration-dify-ja)します。
 3. Difyで**連携** › **モデルプロバイダー**を開きます。AniwaffleのカードでAPIキーを追加し、保存します。Difyがその場でキーを確認します。
 4. 同じページの**システムモデル設定**を押します。**テキストから音声への変換モデル**でWaffleのモデルを選び、**保存**を押します。
 
@@ -43,7 +43,7 @@ Difyのワークスペースのオーナーまたは管理者のアカウント�
 
 内蔵ボイスは、どのWaffleモデルでも使えます。アプリの一覧には、Aniwaffle Studioで作ったボイスも表示されます。ほかの音声サービスのカスタムボイスは、モデルによっては使えないことがあります。
 
-**(non-commercial)**と付いたボイスの音声は商用利用できません。自分で作ったボイスにこの印がなくても、商用利用が許可されているという意味ではありません。Freeプランは原則として個人利用向けです。詳しくは[利用量と課金](https://aniwaffle.com/docs/ja/api-reference#billing)をご覧ください。
+**(non-commercial)**と付いたボイスの音声は商用利用できません。自分で作ったボイスにこの印がなくても、商用利用が許可されているという意味ではありません。Freeプランは原則として個人利用向けです。詳しくは[利用量と課金](https://aniwaffle.com/docs/ja/api-reference?utm_source=github&utm_medium=referral&utm_campaign=integration-dify-ja#billing)をご覧ください。
 
 ## 声の演技を指定する
 
@@ -54,9 +54,9 @@ Difyのワークスペースのオーナーまたは管理者のアカウント�
 <happy>おかえり！</happy> [laughing] <whispering>ずっと待ってたんだよ。</whispering>
 ```
 
-アプリのモデルにタグを書かせることもできます。Difyのチャットでは、`<...>`のタグは表示されませんが、`[laughing]`などはそのまま表示されます。詳しくは[タグのガイド](https://aniwaffle.com/docs/ja/emotion-tags)をご覧ください。
+アプリのモデルにタグを書かせることもできます。Difyのチャットでは、`<...>`のタグは表示されませんが、`[laughing]`などはそのまま表示されます。詳しくは[タグのガイド](https://aniwaffle.com/docs/ja/emotion-tags?utm_source=github&utm_medium=referral&utm_campaign=integration-dify-ja)をご覧ください。
 
-ネイティブステレオにも対応しています。定位タグで左耳や右耳のすぐそばに声を配置できるので、ASMRやヘッドホンで聞く音声に向いています。モデルは[Waffle Stereo](https://aniwaffle.com/docs/ja/stereo)を選んでください。
+ネイティブステレオにも対応しています。定位タグで左耳や右耳のすぐそばに声を配置できるので、ASMRやヘッドホンで聞く音声に向いています。モデルは[Waffle Stereo](https://aniwaffle.com/docs/ja/stereo?utm_source=github&utm_medium=referral&utm_campaign=integration-dify-ja)を選んでください。
 
 ```text
 <left:near><whispering>聞こえる？</whispering></left:near>
@@ -68,7 +68,7 @@ Difyのワークスペースのオーナーまたは管理者のアカウント�
 
 ## 長いテキスト
 
-長いテキストは、いくつかのリクエストに分けて送ります。そのため、Freeプランでも通常は長い返答を読み上げられます（[上限](https://aniwaffle.com/docs/ja/api-reference#limits)）。できるだけ文の終わりで区切り、難しいときは読点や空白で区切ります。各リクエストは、タグとエスケープを含めて500文字以内に収めます。そのため、区切りのない長い文は途中で切ることもあります。アプリでは、最初の部分ができると再生が始まります。ワークフローでは、ファイル全体ができるまで待ちます。
+長いテキストは、いくつかのリクエストに分けて送ります。そのため、Freeプランでも通常は長い返答を読み上げられます（[上限](https://aniwaffle.com/docs/ja/api-reference?utm_source=github&utm_medium=referral&utm_campaign=integration-dify-ja#limits)）。できるだけ文の終わりで区切り、難しいときは読点や空白で区切ります。各リクエストは、タグとエスケープを含めて500文字以内に収めます。そのため、区切りのない長い文は途中で切ることもあります。アプリでは、最初の部分ができると再生が始まります。ワークフローでは、ファイル全体ができるまで待ちます。
 
 1回の呼び出しで読み上げられるのは、省かれる推論を除いて10,000文字までです。
 
