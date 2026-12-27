@@ -1,6 +1,6 @@
 # Aniwaffle
 
-Text to speech with [Aniwaffle](https://aniwaffle.com)'s anime-style character voices, in English and Japanese. Your apps can read their answers aloud, and a workflow can turn text into an MP3 file.
+Text to speech with [Aniwaffle](https://aniwaffle.com?utm_source=github&utm_medium=referral&utm_campaign=integration-dify-en)'s anime-style character voices, in English and Japanese. Your apps can read their answers aloud, and a workflow can turn text into an MP3 file.
 
 Source code and issues: https://github.com/NaryaAI/dify-plugin-aniwaffle
 
@@ -9,7 +9,7 @@ Source code and issues: https://github.com/NaryaAI/dify-plugin-aniwaffle
 You need an owner or admin account in your Dify workspace, and an Aniwaffle account.
 
 1. Install the plugin.
-2. [Create an API key](https://aniwaffle.com/app/keys) in Aniwaffle.
+2. [Create an API key](https://aniwaffle.com/app/keys?utm_source=github&utm_medium=referral&utm_campaign=integration-dify-en) in Aniwaffle.
 3. In Dify, open **Integrations** > **Model Provider**. On the Aniwaffle card, select **Add API Key**, then **Add API Key** again, paste the key and select **Save**. Dify checks the key right away.
 4. On the same page, select **Default Models**. Under **Text-to-Speech Model**, choose a Waffle model and select **Save**.
 
@@ -47,7 +47,7 @@ This node accepts the built-in voices only. Voices you made in Aniwaffle Studio 
 
 The built-in voices work with every Waffle model. In an app, the menu also shows the voices you made in Aniwaffle Studio. A custom voice from another speech service may not work with every model.
 
-Audio from a voice marked **(non-commercial)** is not for commercial use. A missing mark on a voice of your own is not a permission. The Free plan is normally for personal use. See [usage and billing](https://aniwaffle.com/docs/api-reference#billing).
+Audio from a voice marked **(non-commercial)** is not for commercial use. A missing mark on a voice of your own is not a permission. The Free plan is normally for personal use. See [usage and billing](https://aniwaffle.com/docs/api-reference?utm_source=github&utm_medium=referral&utm_campaign=integration-dify-en#billing).
 
 ## Direct the voice
 
@@ -58,9 +58,9 @@ Tags in the text set the emotion and the delivery, and add sounds:
 <happy>おかえり！</happy> [laughing] <whispering>ずっと待ってたんだよ。</whispering>
 ```
 
-You can ask your app's model to write them. Dify's chat hides the tags in `<...>` but shows sounds such as `[laughing]`. See the [tag guide](https://aniwaffle.com/docs/emotion-tags).
+You can ask your app's model to write them. Dify's chat hides the tags in `<...>` but shows sounds such as `[laughing]`. See the [tag guide](https://aniwaffle.com/docs/emotion-tags?utm_source=github&utm_medium=referral&utm_campaign=integration-dify-en).
 
-Native stereo is supported too: position tags place the voice close to the left or right ear, for ASMR and headphone listening. Choose [Waffle Stereo](https://aniwaffle.com/docs/stereo).
+Native stereo is supported too: position tags place the voice close to the left or right ear, for ASMR and headphone listening. Choose [Waffle Stereo](https://aniwaffle.com/docs/stereo?utm_source=github&utm_medium=referral&utm_campaign=integration-dify-en).
 
 ```text
 <left:near><whispering>Can you hear me?</whispering></left:near>
@@ -72,7 +72,7 @@ Reasoning in `<think>` tags is left out. But with **Auto Play** a long reasoning
 
 ## Long texts
 
-The plugin sends long text in several requests, so long answers normally work on the Free plan too (see its [limits](https://aniwaffle.com/docs/api-reference#limits)). It cuts at the end of a sentence where it can, or else at a comma or a space. Each request fits within 500 characters, including tags and escapes, so a sentence without a pause can also be cut in the middle. In an app, playback starts when the first part is ready. A workflow waits for the whole file.
+The plugin sends long text in several requests, so long answers normally work on the Free plan too (see its [limits](https://aniwaffle.com/docs/api-reference?utm_source=github&utm_medium=referral&utm_campaign=integration-dify-en#limits)). It cuts at the end of a sentence where it can, or else at a comma or a space. Each request fits within 500 characters, including tags and escapes, so a sentence without a pause can also be cut in the middle. In an app, playback starts when the first part is ready. A workflow waits for the whole file.
 
 One call takes up to 10,000 characters, not counting reasoning that is left out.
 
@@ -97,7 +97,7 @@ Privacy policy: https://aniwaffle.com/privacy
 | --- | --- |
 | "Invalid API key or token" | Create a new key and save it in **Model Provider**. |
 | "This is not an Aniwaffle API key" | The key has a space, a line break or another character that no key has. Copy it again. |
-| `insufficient_credit` | The Aniwaffle workspace does not have enough credits, or the text is over its [limit](https://aniwaffle.com/docs/api-reference#limits). |
+| `insufficient_credit` | The Aniwaffle workspace does not have enough credits, or the text is over its [limit](https://aniwaffle.com/docs/api-reference?utm_source=github&utm_medium=referral&utm_campaign=integration-dify-en#limits). |
 | `invalid_voice` | Choose another voice. This one was deleted, belongs to another Aniwaffle workspace, has no usable recording or does not work with this model. |
 | `rate_limited` | The speech service is busy, or your workspace already runs as many requests at once as it may. The plugin has tried for up to 30 seconds. Try again later. |
 | "Aniwaffle sent WAV instead of MP3" | Try again once. If you still get WAV, write to hello@narya.ai to check whether MP3 is enabled for your workspace. |
