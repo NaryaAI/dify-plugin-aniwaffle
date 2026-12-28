@@ -16,7 +16,7 @@ help:
     zh_Hans: 从 Aniwaffle 获取 API Key
     ja_JP: AniwaffleでAPIキーを取得
   url:
-    en_US: https://aniwaffle.com/app/keys
+    en_US: https://aniwaffle.com/app/keys?utm_source=dify&utm_medium=referral&utm_campaign=integration-dify-app
 supported_model_types:
   - tts
 configurate_methods:
