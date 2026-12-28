@@ -26,7 +26,7 @@ BASE_URL = "https://aniwaffle.com/v1"
 _MANIFEST = yaml.safe_load((Path(__file__).parents[1] / "manifest.yaml").read_text(encoding="utf-8"))
 # Tells Aniwaffle which integration is calling: the plugin and its version, nothing about the user.
 CLIENT = f"dify/{_MANIFEST['version']}"
-KEYS_URL = "https://aniwaffle.com/app/keys"
+KEYS_URL = "https://aniwaffle.com/app/keys?utm_source=dify&utm_medium=referral&utm_campaign=integration-dify-app"
 
 VOICES_SECONDS = 20.0
 # The answer starts once the audio exists, which takes about a fifth of its length.

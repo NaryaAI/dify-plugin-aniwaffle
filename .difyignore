@@ -10,5 +10,6 @@ __pycache__/
 .env*
 *.difypkg
 tests/
+scripts/
 ruff.toml
 .DS_Store

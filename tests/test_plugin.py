@@ -213,7 +213,7 @@ def test_every_call_names_the_plugin(api, tts):
         "https://aniwaffle.com/v1/audio/speech",
         "https://aniwaffle.com/v1/voices",
     ]
-    assert [r.headers["X-Aniwaffle-Client"] for r in api.requests] == ["dify/0.0.1"] * 2
+    assert [r.headers["X-Aniwaffle-Client"] for r in api.requests] == ["dify/0.0.2"] * 2
     assert [r.headers["Authorization"] for r in api.requests] == ["Bearer awp_test"] * 2
 
 
@@ -412,3 +412,13 @@ def test_built_in_voices_when_the_list_fails(api, tts):
     voices = tts.get_tts_model_voices("waffle:0.1-preview", KEY, "fr-FR")
     assert len(voices) == 22
     assert voices[0] == {"name": "Kohana", "value": "builtin_voice_068"}
+
+
+def test_marketplace_entry_and_declared_version():
+    provider = yaml.safe_load((ROOT / "provider/aniwaffle.yaml").read_text(encoding="utf-8"))
+    manifest = yaml.safe_load((ROOT / "manifest.yaml").read_text(encoding="utf-8"))
+    assert aniwaffle_api.CLIENT == f"dify/{manifest['version']}"
+    assert provider["help"]["url"]["en_US"] == aniwaffle_api.KEYS_URL == (
+        "https://aniwaffle.com/app/keys?utm_source=dify&utm_medium=referral&utm_campaign=integration-dify-app"
+    )
+    assert "utm_source=github" in (ROOT / "README.md").read_text(encoding="utf-8")
