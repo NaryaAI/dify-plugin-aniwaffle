@@ -43,7 +43,7 @@ This node accepts the built-in voices only. Voices you made in Aniwaffle Studio 
 | --- | --- |
 | Waffle Mono Flash (`waffle:0.1-flash-preview`) | Everyday conversation, with subtler emotion than Mono. |
 | Waffle Mono (`waffle:0.1-preview`) | Expressive character acting. |
-| Waffle Stereo (`waffle:0.1-stereo-preview`) | Two channels, with tags that place the voice left or right. |
+| Waffle ASMR (`waffle:0.1-stereo-preview`) | Two channels, with tags that place the voice left or right. |
 
 The built-in voices work with every Waffle model. In an app, the menu also shows the voices you made in Aniwaffle Studio. A custom voice from another speech service may not work with every model.
 
@@ -60,7 +60,7 @@ Tags in the text set the emotion and the delivery, and add sounds:
 
 You can ask your app's model to write them. Dify's chat hides the tags in `<...>` but shows sounds such as `[laughing]`. See the [tag guide](https://aniwaffle.com/docs/emotion-tags?utm_source=github&utm_medium=referral&utm_campaign=integration-dify-en).
 
-Native stereo is supported too: position tags place the voice close to the left or right ear, for ASMR and headphone listening. Choose [Waffle Stereo](https://aniwaffle.com/docs/stereo?utm_source=github&utm_medium=referral&utm_campaign=integration-dify-en).
+Native stereo is supported too: position tags place the voice close to the left or right ear, for ASMR and headphone listening. Choose [Waffle ASMR](https://aniwaffle.com/docs/stereo?utm_source=github&utm_medium=referral&utm_campaign=integration-dify-en).
 
 ```text
 <left:near><whispering>Can you hear me?</whispering></left:near>

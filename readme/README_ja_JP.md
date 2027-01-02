@@ -39,7 +39,7 @@ Difyのワークスペースのオーナーまたは管理者のアカウント�
 | --- | --- |
 | Waffle Mono Flash (`waffle:0.1-flash-preview`) | ふだんの会話。感情表現はMonoより控えめです。 |
 | Waffle Mono (`waffle:0.1-preview`) | 感情豊かなキャラクターの演技。 |
-| Waffle Stereo (`waffle:0.1-stereo-preview`) | 2チャンネル。声を左右に配置するタグが使えます。 |
+| Waffle ASMR (`waffle:0.1-stereo-preview`) | 2チャンネル。声を左右に配置するタグが使えます。 |
 
 内蔵ボイスは、どのWaffleモデルでも使えます。アプリの一覧には、Aniwaffle Studioで作ったボイスも表示されます。ほかの音声サービスのカスタムボイスは、モデルによっては使えないことがあります。
 

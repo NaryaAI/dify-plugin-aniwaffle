@@ -1,6 +1,7 @@
+# Workflows save this ID, so it stays. It speaks with Waffle ASMR 1.0 (waffle:1.0-asmr).
 model: "waffle:0.1-stereo-preview"
 label:
-  en_US: Waffle Stereo
+  en_US: Waffle ASMR
 model_type: tts
 model_properties:
   audio_type: mp3

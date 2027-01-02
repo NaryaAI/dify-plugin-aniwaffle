@@ -213,7 +213,7 @@ def test_every_call_names_the_plugin(api, tts):
         "https://aniwaffle.com/v1/audio/speech",
         "https://aniwaffle.com/v1/voices",
     ]
-    assert [r.headers["X-Aniwaffle-Client"] for r in api.requests] == ["dify/0.0.2"] * 2
+    assert [r.headers["X-Aniwaffle-Client"] for r in api.requests] == ["dify/0.0.3"] * 2
     assert [r.headers["Authorization"] for r in api.requests] == ["Bearer awp_test"] * 2
 
 
